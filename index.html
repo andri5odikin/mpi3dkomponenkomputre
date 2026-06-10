@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Komponen Komputer - SMAN 1 Padalarang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkblue: {
+                            950: '#030712',
+                            900: '#0b0f19',
+                            800: '#111827',
+                            700: '#1f2937',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #0d1527 0%, #030712 100%);
+        }
+        
+        @media (min-width: 1024px) {
+            .mockup-container {
+                aspect-ratio: 16 / 9;
+                max-height: 88vh;
+            }
+        }
+
+        /* Ambient subtle glow behind container */
+        .ambient-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
+            top: -100px;
+            left: -100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .ambient-glow-right {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(6, 182, 212, 0) 70%);
+            bottom: -100px;
+            right: -100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Custom premium scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(11, 15, 25, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+
+        /* Glow effects for active state and hover effects */
+        .glow-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-card:hover {
+            box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.3);
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-card:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex items-center justify-center p-3 sm:p-6 overflow-x-hidden relative">
+
+    <!-- Ambient Glow Background Overlays -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-right"></div>
+
+    <div class="mockup-container w-full max-w-7xl bg-slate-950/80 backdrop-blur-2xl rounded-3xl border border-slate-800/80 shadow-[0_0_80px_-20px_rgba(99,102,241,0.15)] flex flex-col overflow-hidden relative z-10">
+        
+        <!-- HEADER PANEL -->
+        <header class="bg-slate-950/80 border-b border-slate-800/80 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-microchip text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400">
+                        KOMPONEN KOMPUTER <span class="text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full ml-1">FASE E / KELAS X</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 font-medium">Media Pembelajaran Interaktif Teknik Informatika & Komputer</p>
+                </div>
+            </div>
+            
+            <!-- Writer Metadata -->
+            <div class="flex items-center gap-3 bg-slate-900/80 border border-slate-800 px-4 py-2 rounded-xl">
+                <div class="text-right">
+                    <span class="text-[9px] uppercase tracking-wider text-indigo-400 font-bold block">Penyusun</span>
+                    <span class="text-xs font-bold text-slate-200 block">Andri Sodikin, SST</span>
+                    <span class="text-[10px] text-slate-400 block">SMAN 1 Padalarang</span>
+                </div>
+                <!-- Profile Image Container -->
+                <div class="w-9 h-9 rounded-xl overflow-hidden border border-indigo-500/30 relative shadow-inner bg-slate-950 flex items-center justify-center">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5Xan7nCFtrsLRoL7_i2pytPscoyWEOxcD5IHf9zcIvUIl8HadQ4lVtWMJ51iBUGZySoDFI0rRDFhDYHrhxCk5qU0eATYlvTjv3ZB-XBjO2pSeSqMuFAWvrtFODAk0fg/s220/DRIE.jpg" alt="Andri Sodikin, SST" class="absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-300" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1e1b4b/6366f1?text=AS';">
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT BODY: Split Left-Right -->
+        <main class="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
+            
+            <!-- LEFT HALF: Interactive Navigation and Feature Tabs -->
+            <section class="w-full lg:w-1/2 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-800/50 overflow-hidden bg-slate-950/25">
+                
+                <!-- Tab Switching Panel (Futuristic segmented control) -->
+                <div class="p-3 bg-slate-950/60 border-b border-slate-800/40 shrink-0">
+                    <div class="flex bg-slate-900/60 p-1 rounded-xl border border-slate-800/60 gap-1">
+                        <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 bg-indigo-600/20 text-indigo-200 border border-indigo-500/30 shadow-lg shadow-indigo-500/5">
+                            <i class="fa-solid fa-compass text-sm"></i>
+                            <span>Tujuan</span>
+                        </button>
+                        <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 text-slate-400 hover:text-slate-200">
+                            <i class="fa-solid fa-book-open text-sm"></i>
+                            <span>Materi</span>
+                        </button>
+                        <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 text-slate-400 hover:text-slate-200">
+                            <i class="fa-solid fa-file-signature text-sm"></i>
+                            <span>Evaluasi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Contents Window (Scrollable area) -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-4 relative bg-gradient-to-b from-slate-950/20 to-slate-950/40">
+                    
+                    <!-- TAB CONTENT: TUJUAN -->
+                    <div id="tab-content-tujuan" class="tab-pane space-y-5">
+                        <div class="bg-gradient-to-br from-indigo-950/40 via-indigo-950/20 to-slate-900/40 p-5 rounded-2xl border border-indigo-500/20 shadow-inner">
+                            <h3 class="text-xs font-black text-indigo-400 uppercase tracking-widest mb-2.5 flex items-center gap-2">
+                                <i class="fa-solid fa-bookmark"></i> Capaian Pembelajaran
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-medium">
+                                Pada akhir fase E, peserta didik mampu memahami peran masing-masing komponen perangkat keras (hardware), menganalisis proses interaksi antar komponen penyusun komputer, serta memahami mekanisme internal sistem komputer.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-widest px-1">Indikator Pencapaian Kompetensi</h4>
+                            
+                            <div class="flex gap-4 bg-slate-900/30 p-4 rounded-xl border border-slate-800/80 hover:border-slate-800 transition-all duration-200">
+                                <span class="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xs font-extrabold shrink-0 border border-indigo-500/20 shadow-inner">1</span>
+                                <p class="text-xs text-slate-300 leading-relaxed font-medium">Peserta didik mampu mengidentifikasi komponen perangkat keras masukan (Input Device), pemrosesan (Process Device), keluaran (Output Device), dan penyimpanan (Storage Device) dengan tepat.</p>
+                            </div>
+                            
+                            <div class="flex gap-4 bg-slate-900/30 p-4 rounded-xl border border-slate-800/80 hover:border-slate-800 transition-all duration-200">
+                                <span class="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xs font-extrabold shrink-0 border border-indigo-500/20 shadow-inner">2</span>
+                                <p class="text-xs text-slate-300 leading-relaxed font-medium">Peserta didik mampu menguraikan spesifikasi teknis dan fungsi krusial dari masing-masing komponen utama penyusun CPU komputer modern.</p>
+                            </div>
+
+                            <div class="flex gap-4 bg-slate-900/30 p-4 rounded-xl border border-slate-800/80 hover:border-slate-800 transition-all duration-200">
+                                <span class="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xs font-extrabold shrink-0 border border-indigo-500/20 shadow-inner">3</span>
+                                <p class="text-xs text-slate-300 leading-relaxed font-medium">Peserta didik mampu mengevaluasi cara kerja interaksi antar perangkat keras melalui pengamatan model simulasi 3D interaktif.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pro Tip -->
+                        <div class="bg-cyan-500/5 border border-cyan-500/15 p-4 rounded-xl flex items-start gap-3.5 mt-5 shadow-inner">
+                            <i class="fa-solid fa-circle-info text-cyan-400 mt-0.5 text-base"></i>
+                            <div>
+                                <span class="text-xs font-bold text-cyan-300 block mb-0.5">Petunjuk Eksplorasi 3D</span>
+                                <span class="text-[11px] text-slate-400 leading-relaxed font-medium">Gunakan panel simulasi di sebelah kanan untuk memutar model 3D, memperbesar (*zoom*), atau memindahkan komponen guna memahami letak dan bentuk perangkat keras secara nyata!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT: MATERI -->
+                    <div id="tab-content-materi" class="tab-pane hidden space-y-5">
+                        <!-- Navigation sub-materi (Futuristic small tags) -->
+                        <div class="flex flex-wrap gap-2 mb-2 bg-slate-900/30 p-1.5 rounded-xl border border-slate-800/50">
+                            <button onclick="showSubMateri('input')" id="sub-input" class="sub-tab-btn flex-1 py-2 px-3 rounded-lg text-[10px] uppercase tracking-wider font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 transition-all">1. Input</button>
+                            <button onclick="showSubMateri('process')" id="sub-process" class="sub-tab-btn flex-1 py-2 px-3 rounded-lg text-[10px] uppercase tracking-wider font-extrabold bg-slate-800/40 text-slate-400 border border-transparent hover:text-slate-300 transition-all">2. Processing</button>
+                            <button onclick="showSubMateri('storage')" id="sub-storage" class="sub-tab-btn flex-1 py-2 px-3 rounded-lg text-[10px] uppercase tracking-wider font-extrabold bg-slate-800/40 text-slate-400 border border-transparent hover:text-slate-300 transition-all">3. Storage</button>
+                            <button onclick="showSubMateri('output')" id="sub-output" class="sub-tab-btn flex-1 py-2 px-3 rounded-lg text-[10px] uppercase tracking-wider font-extrabold bg-slate-800/40 text-slate-400 border border-transparent hover:text-slate-300 transition-all">4. Output</button>
+                        </div>
+
+                        <!-- SUB-MATERI CONTENT: INPUT (KEYBOARD & MOUSE) -->
+                        <div id="sm-input" class="sub-materi-pane space-y-4">
+                            <!-- Keyboard Main Banner -->
+                            <div class="p-4 bg-gradient-to-r from-indigo-950/40 to-slate-900/40 rounded-2xl border border-indigo-500/20 shadow-inner">
+                                <h4 class="text-xs font-black text-indigo-400 uppercase tracking-widest mb-1.5 flex items-center gap-2">
+                                    <i class="fa-solid fa-keyboard text-base text-indigo-400"></i> Perangkat Input Utama: Keyboard
+                                </h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed font-medium">
+                                    <strong>Keyboard (papan ketik)</strong> adalah perangkat keras (hardware) utama yang berfungsi sebagai alat input. Alat ini memungkinkan Anda untuk memasukkan huruf, angka, simbol, dan berbagai perintah khusus ke dalam komputer atau perangkat elektronik lainnya.
+                                </p>
+                            </div>
+
+                            <!-- Fungsi Utama Keyboard -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-sliders mr-1 text-slate-400"></i> Fungsi Utama Keyboard</h5>
+                                <div class="grid grid-cols-1 gap-2.5">
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-indigo-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0 text-sm border border-indigo-500/20">
+                                            <i class="fa-solid fa-font"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Mengetik Teks</span>
+                                            <span class="text-[10px] text-slate-400 font-medium font-medium">Memasukkan huruf dan kata untuk membuat dokumen, email, maupun pesan secara cepat dan efisien.</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-indigo-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0 text-sm border border-indigo-500/20">
+                                            <i class="fa-solid fa-calculator font-mono"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Input Data Numerik</span>
+                                            <span class="text-[10px] text-slate-400 font-medium font-medium">Memasukkan angka atau data numerik secara cepat ke dalam lembar kerja digital seperti Microsoft Excel.</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-indigo-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0 text-xs border border-indigo-500/20">
+                                            <i class="fa-solid fa-terminal"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Navigasi & Perintah</span>
+                                            <span class="text-[10px] text-slate-400 font-medium font-medium">Menjalankan pintasan sistem langsung untuk efisiensi navigasi (seperti <span class="bg-slate-800 text-indigo-300 px-1 py-0.5 rounded text-[9px] font-bold font-mono">Ctrl + C</span> untuk menyalin atau <span class="bg-slate-800 text-indigo-300 px-1 py-0.5 rounded text-[9px] font-bold font-mono">Alt + Tab</span> untuk berpindah aplikasi).</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kelompok Tombol Keyboard -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-tags mr-1"></i> Kelompok Tombol Penting</h5>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-3 bg-slate-900/20 rounded-xl border border-slate-800">
+                                        <span class="text-[10px] font-black text-indigo-400 uppercase tracking-widest block mb-1"><i class="fa-solid fa-keyboard mr-1"></i> Alfanumerik</span>
+                                        <p class="text-[10px] text-slate-400 leading-relaxed font-medium">Tombol susunan huruf A-Z, angka 0-9, serta tanda baca utama.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/20 rounded-xl border border-slate-800">
+                                        <span class="text-[10px] font-black text-indigo-400 uppercase tracking-widest block mb-1"><i class="fa-solid fa-code mr-1"></i> Control Keys</span>
+                                        <p class="text-[10px] text-slate-400 leading-relaxed font-medium">Tombol pengontrol seperti Ctrl, Alt, Shift, dan Esc untuk shortcut.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Mouse Section (UPDATED) -->
+                            <div class="p-4 bg-gradient-to-r from-indigo-950/30 to-cyan-950/20 rounded-2xl border border-cyan-500/20 shadow-inner mt-4 space-y-3">
+                                <h4 class="text-xs font-black text-cyan-400 uppercase tracking-widest flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-pointer text-sm animate-bounce text-cyan-400"></i> Companion Input: Mouse (Tetikus)
+                                </h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed font-medium">
+                                    <strong>Mouse (atau tetikus)</strong> adalah salah satu perangkat keras (hardware) penting pada komputer yang berfungsi sebagai perangkat masukan (input device). Alat ini digunakan untuk menggerakkan kursor (pointer) di layar, memilih objek, mengeksekusi program, dan menjalankan berbagai perintah dengan mudah melalui antarmuka grafis atau GUI (Graphical User Interface).
+                                </p>
+                                
+                                <!-- Fungsi Utama Mouse -->
+                                <div class="space-y-2 pt-1">
+                                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block"><i class="fa-solid fa-bullseye mr-1"></i> Fungsi Utama Mouse</span>
+                                    <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 space-y-2.5">
+                                        <div class="flex items-start gap-2.5">
+                                            <span class="text-[9px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded uppercase shrink-0">Navigasi</span>
+                                            <p class="text-[10px] text-slate-300 leading-normal"><strong class="text-slate-100 font-semibold">Menggerakkan Kursor:</strong> Mengontrol perpindahan penunjuk di layar monitor sesuai dengan arah gerakan fisik mouse.</p>
+                                        </div>
+                                        <div class="flex items-start gap-2.5 border-t border-slate-800/40 pt-2.5">
+                                            <span class="text-[9px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded uppercase shrink-0">Eksekusi</span>
+                                            <p class="text-[10px] text-slate-300 leading-normal"><strong class="text-slate-100 font-semibold">Klik & Klik Kanan (Click):</strong> Menekan tombol kiri untuk memilih objek/buka program, dan tombol kanan untuk menampilkan menu opsi lanjutan.</p>
+                                        </div>
+                                        <div class="flex items-start gap-2.5 border-t border-slate-800/40 pt-2.5">
+                                            <span class="text-[9px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded uppercase shrink-0">Gulir</span>
+                                            <p class="text-[10px] text-slate-300 leading-normal"><strong class="text-slate-100 font-semibold">Menggulir (Scrolling):</strong> Menggunakan roda gulir (*scroll wheel*) untuk melihat halaman dokumen atau situs web secara vertikal.</p>
+                                        </div>
+                                        <div class="flex items-start gap-2.5 border-t border-slate-800/40 pt-2.5">
+                                            <span class="text-[9px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded uppercase shrink-0">Pindah</span>
+                                            <p class="text-[10px] text-slate-300 leading-normal"><strong class="text-slate-100 font-semibold">Seret & Lepas (Drag and Drop):</strong> Menahan klik kiri pada objek untuk memindahkannya ke lokasi lain secara dinamis.</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 italic bg-slate-900/40 p-3 rounded-lg border border-slate-800/50 font-medium leading-relaxed">
+                                        <i class="fa-solid fa-microchip mr-1 text-cyan-400"></i> <strong class="text-slate-300 not-italic">Cara Kerja Sensor:</strong> Saat mouse digerakkan di atas permukaan datar, sensor optik/laser pada bagian bawah mendeteksi gerakan tersebut, lalu komputer menerjemahkan data ini menjadi koordinat posisi kursor yang presisi di layar.
+                                    </p>
+                                </div>
+
+                                <!-- Jenis-Jenis Mouse -->
+                                <div class="space-y-2 pt-2">
+                                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block"><i class="fa-solid fa-list mr-1"></i> Jenis-Jenis Mouse</span>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-cyan-500/30 transition-all duration-300">
+                                            <span class="text-[10px] font-bold text-cyan-300 block mb-0.5"><i class="fa-solid fa-circle mr-1 text-[8px]"></i> Mouse Optik</span>
+                                            <p class="text-[10px] text-slate-400 leading-normal font-medium">Menggunakan lampu LED atau laser untuk mendeteksi pergerakan di atas permukaan meja.</p>
+                                        </div>
+                                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-cyan-500/30 transition-all duration-300">
+                                            <span class="text-[10px] font-bold text-cyan-300 block mb-0.5"><i class="fa-solid fa-wifi mr-1 text-[8px]"></i> Mouse Nirkabel</span>
+                                            <p class="text-[10px] text-slate-400 leading-normal font-medium">Tanpa kabel fisik, terhubung via Bluetooth atau USB receiver dongle secara wireless.</p>
+                                        </div>
+                                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-cyan-500/30 transition-all duration-300">
+                                            <span class="text-[10px] font-bold text-cyan-300 block mb-0.5"><i class="fa-solid fa-bullseye mr-1 text-[8px]"></i> Trackball</span>
+                                            <p class="text-[10px] text-slate-400 leading-normal font-medium">Menggerakkan kursor dengan memutar bola kecil di atas mouse menggunakan jari.</p>
+                                        </div>
+                                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-cyan-500/30 transition-all duration-300">
+                                            <span class="text-[10px] font-bold text-cyan-300 block mb-0.5"><i class="fa-solid fa-gamepad mr-1 text-[8px]"></i> Mouse Gaming</span>
+                                            <p class="text-[10px] text-slate-400 leading-normal font-medium">Dilengkapi tombol tambahan makro yang dapat diprogram dan tingkat sensitivitas (DPI) sangat tinggi.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-MATERI CONTENT: PROCESS (DETAILED CPU) -->
+                        <div id="sm-process" class="sub-materi-pane hidden space-y-4">
+                            <!-- CPU Main Banner -->
+                            <div class="p-4 bg-gradient-to-r from-purple-950/40 to-indigo-950/30 rounded-2xl border border-purple-500/20 shadow-inner">
+                                <h4 class="text-xs font-black text-purple-400 uppercase tracking-widest mb-1.5 flex items-center gap-2">
+                                    <i class="fa-solid fa-microchip text-base text-purple-400 animate-pulse"></i> Processing Unit: CPU
+                                </h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed font-medium">
+                                    CPU (Central Processing Unit) adalah komponen perangkat keras utama yang berfungsi sebagai <strong>"otak"</strong> dari sebuah komputer atau perangkat pintar. CPU bertanggung jawab untuk mengeksekusi instruksi, memproses data, dan mengontrol semua aktivitas pada perangkat. Perangkat ini sangat penting untuk memastikan semua aplikasi dan sistem operasi berjalan dengan lancar.
+                                </p>
+                            </div>
+
+                            <!-- Fungsi Utama CPU -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-sliders mr-1"></i> Fungsi Utama CPU</h5>
+                                <div class="grid grid-cols-1 gap-2.5">
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-purple-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 shrink-0 text-sm border border-purple-500/20">
+                                            <i class="fa-solid fa-download"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Menerima Instruksi</span>
+                                            <span class="text-[10px] text-slate-400 font-medium">Mengambil perintah dari perangkat lunak atau pengguna secara terstruktur.</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-purple-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 shrink-0 text-sm border border-purple-500/20">
+                                            <i class="fa-solid fa-calculator"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Memproses Data</span>
+                                            <span class="text-[10px] text-slate-400 font-medium">Melakukan perhitungan logika dan matematika rumit dengan presisi tinggi.</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-purple-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 shrink-0 text-sm border border-purple-500/20">
+                                            <i class="fa-solid fa-sliders"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Mengendalikan Perangkat</span>
+                                            <span class="text-[10px] text-slate-400 font-medium">Mengoordinasikan aliran komunikasi aktif antara memori dan komponen perangkat keras lainnya.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bagian-Bagian Di Dalam CPU -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-sitemap mr-1"></i> Bagian-Bagian Di Dalam CPU</h5>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800 text-center hover:border-purple-500/30 transition-all duration-300">
+                                        <span class="text-[11px] font-extrabold text-purple-400 block tracking-wider mb-0.5">ALU</span>
+                                        <span class="text-[8px] text-slate-500 block mb-2 leading-none">Arithmetic Logic Unit</span>
+                                        <p class="text-[9px] text-slate-400 leading-relaxed font-medium">Berfungsi melakukan semua perhitungan matematika dan keputusan logika sistem.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800 text-center hover:border-indigo-500/30 transition-all duration-300">
+                                        <span class="text-[11px] font-extrabold text-indigo-400 block tracking-wider mb-0.5">CU</span>
+                                        <span class="text-[8px] text-slate-500 block mb-2 leading-none">Control Unit</span>
+                                        <p class="text-[9px] text-slate-400 leading-relaxed font-medium">Berfungsi mengatur serta mengendalikan aliran data dan instruksi dalam sistem.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800 text-center hover:border-cyan-500/30 transition-all duration-300">
+                                        <span class="text-[11px] font-extrabold text-cyan-400 block tracking-wider mb-0.5">Register</span>
+                                        <span class="text-[8px] text-slate-500 block mb-2 leading-none">Temporary Storage</span>
+                                        <p class="text-[9px] text-slate-400 leading-relaxed font-medium">Penyimpanan internal kecil penahan data sementara saat pemrosesan berlangsung.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Eksplorasi Lanjutan -->
+                            <div class="bg-indigo-500/5 border border-indigo-500/15 p-4 rounded-xl flex items-start gap-3.5 shadow-inner">
+                                <i class="fa-solid fa-graduation-cap text-indigo-400 mt-0.5 text-base animate-pulse"></i>
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-300 block mb-0.5">Eksplorasi Lanjutan</span>
+                                    <span class="text-[10px] text-slate-400 leading-relaxed font-medium">Untuk mempelajari lebih lanjut tentang teknologi ini dan perbedaannya dengan komponen lain seperti GPU, Anda dapat membaca panduan lengkap dari platform dokumentasi teknologi terpercaya seperti <strong class="text-slate-300">IBM</strong> atau <strong class="text-slate-300">AWS (Amazon Web Services)</strong>.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-MATERI CONTENT: STORAGE -->
+                        <div id="sm-storage" class="sub-materi-pane hidden space-y-3">
+                            <div class="p-4 bg-emerald-950/25 rounded-2xl border border-emerald-500/15 shadow-inner">
+                                <h4 class="text-xs font-black text-emerald-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hard-drive"></i> Storage Device (Penyimpanan)
+                                </h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed font-medium">
+                                    Perangkat yang digunakan khusus untuk melakukan penyimpanan berkas dan data sistem, baik secara permanen (*non-volatile*) maupun sementara (*volatile*).
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800 hover:border-emerald-500/20 transition-all duration-300">
+                                    <span class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-bolt"></i> RAM</span>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed font-medium">Penyimpanan sistem sementara berkecepatan ultra tinggi yang dapat diakses langsung secara acak oleh CPU.</p>
+                                </div>
+                                <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800 hover:border-emerald-500/20 transition-all duration-300">
+                                    <span class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-box-archive"></i> SSD</span>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed font-medium">Penyimpanan sekunder modern non-volatile berbasis chip flash berkinerja tinggi untuk file OS & data.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-MATERI CONTENT: OUTPUT (DETAILED MONITOR) -->
+                        <div id="sm-output" class="sub-materi-pane hidden space-y-4">
+                            <!-- Monitor Main Banner -->
+                            <div class="p-4 bg-gradient-to-r from-cyan-950/40 to-slate-900/40 rounded-2xl border border-cyan-500/20 shadow-inner">
+                                <h4 class="text-xs font-black text-cyan-400 uppercase tracking-widest mb-1.5 flex items-center gap-2">
+                                    <i class="fa-solid fa-desktop text-base text-cyan-400 animate-pulse"></i> Perangkat Output: Monitor Komputer
+                                </h4>
+                                <p class="text-[11px] text-slate-300 leading-relaxed font-medium">
+                                    Monitor komputer adalah perangkat keras (*hardware*) yang berfungsi sebagai antarmuka visual untuk menampilkan data, teks, gambar, dan video yang diproses oleh komputer. Berperan sebagai perangkat keluaran (*output*), monitor menjadi penghubung utama yang memungkinkan pengguna berinteraksi dan melihat aktivitas di dalam sistem komputer.
+                                </p>
+                            </div>
+
+                            <!-- Fungsi Utama Monitor -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-sliders mr-1"></i> Fungsi Utama Monitor</h5>
+                                <div class="grid grid-cols-1 gap-2.5">
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-cyan-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0 text-sm border border-cyan-500/20">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Menampilkan Informasi Visual</span>
+                                            <span class="text-[10px] text-slate-400 font-medium">Menerjemahkan data digital dari kartu grafis (VGA card) agar dapat dilihat dalam bentuk grafis maupun teks.</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-cyan-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0 text-sm border border-cyan-500/20">
+                                            <i class="fa-solid fa-hand-pointer"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Interaksi Pengguna</span>
+                                            <span class="text-[10px] text-slate-400 font-medium font-medium">Membantu pengguna memantau program yang sedang berjalan, mengetik, berselancar di internet, hingga bermain game.</span>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/40 rounded-xl border border-slate-800/80 flex items-start gap-3 hover:border-cyan-500/30 transition-all duration-300">
+                                        <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0 text-sm border border-cyan-500/20">
+                                            <i class="fa-solid fa-photo-film"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-slate-200 block">Dukungan Multimedia</span>
+                                            <span class="text-[10px] text-slate-400 font-medium font-medium">Menjadi media untuk menonton video, mengedit foto, atau melakukan pekerjaan desain yang membutuhkan akurasi warna dan detail gambar.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jenis-Jenis Monitor -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-layer-group mr-1"></i> Jenis-Jenis Monitor</h5>
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800 text-center hover:border-cyan-500/30 transition-all duration-300">
+                                        <span class="text-[11px] font-extrabold text-cyan-400 block tracking-wider mb-0.5">LCD</span>
+                                        <span class="text-[8px] text-slate-500 block mb-2 leading-none">Liquid Crystal Display</span>
+                                        <p class="text-[9px] text-slate-400 leading-relaxed font-medium">Menggunakan cairan kristal untuk gambar. Umum pada PC lawas/versi hemat biaya.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800 text-center hover:border-indigo-500/30 transition-all duration-300">
+                                        <span class="text-[11px] font-extrabold text-indigo-400 block tracking-wider mb-0.5">LED</span>
+                                        <span class="text-[8px] text-slate-500 block mb-2 leading-none">Light Emitting Diode</span>
+                                        <p class="text-[9px] text-slate-400 leading-relaxed font-medium">Penyempurnaan LCD dengan dioda. Lebih tajam dan jauh lebih hemat daya.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800 text-center hover:border-purple-500/30 transition-all duration-300">
+                                        <span class="text-[11px] font-extrabold text-purple-400 block tracking-wider mb-0.5">OLED</span>
+                                        <span class="text-[8px] text-slate-500 block mb-2 leading-none">Organic LED</span>
+                                        <p class="text-[9px] text-slate-400 leading-relaxed font-medium">Teknologi canggih, memancarkan cahaya mandiri. Kontras tinggi & hitam pekat.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Istilah Penting pada Monitor -->
+                            <div class="space-y-2">
+                                <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-400 px-1"><i class="fa-solid fa-book-bookmark mr-1"></i> Istilah Penting Pada Monitor</h5>
+                                <div class="p-4 bg-slate-900/30 rounded-xl border border-slate-800/80 space-y-3">
+                                    <div class="flex items-start gap-2.5">
+                                        <span class="text-[9px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded uppercase shrink-0">Resolusi</span>
+                                        <p class="text-[10px] text-slate-300 leading-relaxed">Kerapatan piksel yang menentukan ketajaman gambar (misalnya: Full HD 1920 × 1080, hingga 4K).</p>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 border-t border-slate-800/60 pt-3">
+                                        <span class="text-[9px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded uppercase shrink-0">Refresh Rate</span>
+                                        <p class="text-[10px] text-slate-300 leading-relaxed">Kecepatan layar menyegarkan gambar per detik (Hertz/Hz). Semakin tinggi, pergerakan di layar semakin mulus (sangat penting untuk bermain game).</p>
+                                    </div>
+                                    <div class="flex items-start gap-2.5 border-t border-slate-800/60 pt-3">
+                                        <span class="text-[9px] font-black bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded uppercase shrink-0">Panel</span>
+                                        <p class="text-[10px] text-slate-300 leading-relaxed">Teknologi layar fisik. Panel <span class="font-bold text-slate-100">IPS (In-Plane Switching)</span> unggul di akurasi warna dan sudut pandang, sedangkan panel <span class="font-bold text-slate-100">TN (Twisted Nematic)</span> unggul di kecepatan waktu respons.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENT: EVALUASI -->
+                    <div id="tab-content-evaluasi" class="tab-pane hidden space-y-5">
+                        
+                        <!-- Quiz Start Panel -->
+                        <div id="quiz-intro" class="text-center py-8 space-y-5 bg-gradient-to-br from-indigo-950/20 to-slate-900/20 p-6 rounded-2xl border border-indigo-500/10">
+                            <div class="w-16 h-16 bg-indigo-600/15 text-indigo-400 rounded-2xl flex items-center justify-center mx-auto border border-indigo-500/30 text-3xl shadow-[0_0_20px_rgba(99,102,241,0.25)] animate-pulse">
+                                <i class="fa-solid fa-graduation-cap animate-bounce"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-extrabold text-sm text-slate-200 uppercase tracking-widest">Uji Kompetensi Komponen Komputer</h3>
+                                <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">Terdapat 10 soal evaluasi interaktif pilihan ganda dengan 5 opsi jawaban untuk mengukur tingkat penguasaan konsep kognitif Anda.</p>
+                            </div>
+                            <button onclick="startQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_25px_rgba(99,102,241,0.6)] active:scale-95">
+                                Mulai Tes Evaluasi <i class="fa-solid fa-play ml-1.5 align-middle"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quiz active board (hidden by default) -->
+                        <div id="quiz-active" class="hidden space-y-5 bg-slate-900/15 p-1 rounded-xl">
+                            <!-- Progress Bar and counter -->
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 px-1 font-bold tracking-wider uppercase">
+                                <span id="quiz-progress-lbl">Soal 1 dari 10</span>
+                                <span id="quiz-timer" class="text-indigo-400 flex items-center gap-1"><i class="fa-regular fa-clock animate-pulse"></i> LIVE INTERACTIVE</span>
+                            </div>
+                            <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 h-full w-[10%] transition-all duration-300 shadow-[0_0_10px_rgba(99,102,241,0.5)]"></div>
+                            </div>
+
+                            <!-- Question dynamic text container -->
+                            <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 shadow-inner">
+                                <p id="question-text" class="text-xs sm:text-sm font-bold leading-relaxed text-slate-200">
+                                    [Memuat soal...]
+                                </p>
+                            </div>
+
+                            <!-- MCQ Opsi (A, B, C, D, E) -->
+                            <div class="space-y-2.5" id="options-container">
+                                <!-- Options will be injected by javascript -->
+                            </div>
+
+                            <!-- Navigation buttons inside Quiz -->
+                            <div class="flex justify-between items-center pt-3 border-t border-slate-800/40">
+                                <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Silakan pilih opsi jawaban di atas.</span>
+                                <button id="next-btn" onclick="submitAnswer()" disabled class="px-5 py-2.5 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 opacity-50 cursor-not-allowed font-black text-xs uppercase tracking-wider transition-all duration-300">
+                                    Konfirmasi & Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result / Score Dashboard -->
+                        <div id="quiz-results" class="hidden text-center py-6 space-y-5 bg-gradient-to-br from-indigo-950/20 to-slate-900/20 p-6 rounded-2xl border border-indigo-500/10">
+                            <div class="inline-block relative">
+                                <!-- Circular progress ring -->
+                                <svg class="w-28 h-28 transform -rotate-90">
+                                    <circle cx="56" cy="56" r="46" class="stroke-slate-900" stroke-width="8" fill="transparent"/>
+                                    <circle cx="56" cy="56" r="46" id="result-svg-circle" stroke-dasharray="289" stroke-dashoffset="289" class="stroke-indigo-500 transition-all duration-1000" stroke-width="8" stroke-linecap="round" fill="transparent"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span id="score-text" class="text-2xl font-black text-slate-100">0</span>
+                                    <span class="text-[9px] uppercase tracking-widest text-slate-500 font-bold">Poin</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <h3 id="result-title" class="text-sm font-black text-slate-200 uppercase tracking-widest">Selamat! Tes Selesai</h3>
+                                <p id="result-desc" class="text-[11px] text-slate-400 mt-1 max-w-sm mx-auto px-4 leading-relaxed">
+                                    Jawaban benar: 0 dari 10 soal. Tetap semangat menguasai konsep hardware komputer!
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 max-w-xs mx-auto text-left space-y-1.5 shadow-inner">
+                                <div class="flex justify-between text-[11px] font-semibold">
+                                    <span class="text-slate-500">Penyusun:</span>
+                                    <span class="text-slate-300">Andri Sodikin, SST</span>
+                                </div>
+                                <div class="flex justify-between text-[11px] font-semibold">
+                                    <span class="text-slate-500">Instansi:</span>
+                                    <span class="text-slate-300">SMAN 1 Padalarang</span>
+                                </div>
+                                <div class="flex justify-between text-[11px] font-semibold">
+                                    <span class="text-slate-500">Materi:</span>
+                                    <span class="text-slate-300">Komponen Komputer (X)</span>
+                                </div>
+                            </div>
+
+                            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 font-bold text-xs uppercase tracking-wider transition-all duration-200">
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Mulai Ulang Tes
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- RIGHT HALF (50%): DECORATIVE FRAME & 3D/AR SIMULATOR VIEWPORT -->
+            <section class="w-full lg:w-1/2 flex flex-col h-[400px] lg:h-auto bg-slate-950 relative overflow-hidden">
+                <!-- Simulation Title Overlay Header (Glassmorphic) -->
+                <div class="absolute top-4 left-4 z-10 bg-slate-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5 shadow-lg">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping absolute"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-[10px] font-extrabold text-slate-300 uppercase tracking-widest">Assemblr 3D Simulator</span>
+                </div>
+
+                <!-- Simulation Info Overlay Banner at Bottom (Premium Glass card) -->
+                <div class="absolute bottom-4 left-4 right-4 z-10 bg-slate-950/80 backdrop-blur-md p-3 rounded-xl border border-slate-800/60 flex items-center justify-between shadow-xl gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-nodes text-emerald-400 text-sm shrink-0 animate-pulse"></i>
+                        <span class="text-[10px] text-slate-300 font-medium">Interaksi: Geser Mouse (Rotasi), Scroll (Zoom)</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <span class="text-[8px] uppercase tracking-wider bg-slate-900 text-slate-400 px-2 py-1 rounded border border-slate-800 font-bold">3D View</span>
+                        <span class="text-[8px] uppercase tracking-wider bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded border border-indigo-500/30 font-bold">AR Ready</span>
+                    </div>
+                </div>
+
+                <!-- Embedded Assemblr Frame Viewport (Full dimensions with futuristic glow borders) -->
+                <div class="w-full h-full relative z-0 flex items-center justify-center bg-slate-950">
+                    <!-- Embedded Assemblr Iframe Embed Code supplied by user -->
+                    <iframe src="https://viewer.assemblrworld.com/Embed/-CYeV7eenYqbJSAbEA9y" class="w-full h-full border-0" allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowFullScreen></iframe>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC AND APP STATE -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tab content panes
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+            
+            // Remove active states from buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 text-slate-400 hover:text-slate-200";
+            });
+
+            // Show clicked tab content
+            document.getElementById(`tab-content-${tabId}`).classList.remove('hidden');
+
+            // Apply selected styling
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.className = "tab-btn flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-bold transition-all duration-300 bg-indigo-600/20 text-indigo-200 border border-indigo-500/30 shadow-lg shadow-indigo-500/5";
+        }
+
+        // Sub-Materi switching logic
+        function showSubMateri(subId) {
+            // Hide all sub panes
+            document.querySelectorAll('.sub-materi-pane').forEach(el => el.classList.add('hidden'));
+            
+            // Clear sub tab buttons
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.className = "sub-tab-btn flex-1 py-2 px-3 rounded-lg text-[10px] uppercase tracking-wider font-extrabold bg-slate-800/40 text-slate-400 border border-transparent hover:text-slate-300 transition-all";
+            });
+
+            // Show selected sub pane
+            document.getElementById(`sm-${subId}`).classList.remove('hidden');
+
+            // Highlight selected button
+            const activeSubBtn = document.getElementById(`sub-${subId}`);
+            activeSubBtn.className = "sub-tab-btn flex-1 py-2 px-3 rounded-lg text-[10px] uppercase tracking-wider font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 transition-all";
+        }
+
+        // MCQ Questions Data Structure (10 questions, exactly 5 options each, 1 correct option index)
+        const quizData = [
+            {
+                question: "Manakah dari komponen berikut yang dikategorikan sebagai 'otak utama' komputer yang memproses semua instruksi dan logika?",
+                options: [
+                    "A. Hard Disk Drive (HDD)",
+                    "B. Motherboard",
+                    "C. Central Processing Unit (CPU)",
+                    "D. Random Access Memory (RAM)",
+                    "E. Power Supply Unit (PSU)"
+                ],
+                correct: 2 // CPU
+            },
+            {
+                question: "Komponen yang bersifat volatile, berfungsi menyimpan data instruksi aktif sementara waktu saat komputer menyala adalah...",
+                options: [
+                    "A. Read Only Memory (ROM)",
+                    "B. Random Access Memory (RAM)",
+                    "C. Solid State Drive (SSD)",
+                    "D. Flash Disk",
+                    "E. Graphics Processing Unit (GPU)"
+                ],
+                correct: 1 // RAM
+            },
+            {
+                question: "Media penyimpanan modern non-volatile yang menggunakan memori flash tanpa komponen bergerak mekanik adalah...",
+                options: [
+                    "A. Solid State Drive (SSD)",
+                    "B. Hard Disk Drive (HDD)",
+                    "C. CD-ROM",
+                    "D. Floppy Disk",
+                    "E. Magnetic Tape"
+                ],
+                correct: 0 // SSD
+            },
+            {
+                question: "Papan sirkuit utama cetak yang menghubungkan seluruh komponen komputer agar bisa saling berkomunikasi adalah...",
+                options: [
+                    "A. Sound Card",
+                    "B. Network Interface Card (NIC)",
+                    "C. Heatsink Fan",
+                    "D. Motherboard",
+                    "E. RAM Slot"
+                ],
+                correct: 3 // Motherboard
+            },
+            {
+                question: "Komponen penunjang yang berfungsi khusus untuk memproses render grafis, gambar, dan visual adalah...",
+                options: [
+                    "A. CPU",
+                    "B. VGA Card / GPU",
+                    "C. Sound Card",
+                    "D. RAM",
+                    "E. Optical Drive"
+                ],
+                correct: 1 // VGA Card / GPU
+            },
+            {
+                question: "Manakah perangkat di bawah ini yang dikategorikan sepenuhnya sebagai alat masukan (Input Device)?",
+                options: [
+                    "A. Monitor dan Printer",
+                    "B. Speaker dan Proyektor",
+                    "C. Keyboard dan Scanner",
+                    "D. RAM dan CPU",
+                    "E. SSD dan Flash Disk"
+                ],
+                correct: 2 // Keyboard dan Scanner
+            },
+            {
+                question: "Power Supply Unit (PSU) memiliki peran yang sangat krusial di dalam komputer, yaitu...",
+                options: [
+                    "A. Mempercepat pemrosesan data grafis",
+                    "B. Mengubah arus listrik bolak-balik (AC) menjadi arus searah (DC) yang stabil untuk komponen internal",
+                    "C. Menyimpan file cadangan sistem operasi",
+                    "D. Mendinginkan CPU secara berkelanjutan",
+                    "E. Membuka konektivitas jaringan internet"
+                ],
+                correct: 1 // Mengubah arus AC ke DC
+            },
+            {
+                question: "Port konektivitas universal paling populer yang digunakan untuk menghubungkan mouse, keyboard, dan flashdisk modern adalah...",
+                options: [
+                    "A. Port VGA",
+                    "B. Port HDMI",
+                    "C. Port SATA",
+                    "D. Universal Serial Bus (USB)",
+                    "E. Port Audio Jack"
+                ],
+                correct: 3 // USB
+            },
+            {
+                question: "Perangkat keras pendingin aktif yang dipasang di atas processor untuk mencegah terjadinya overheating (panas berlebih) disebut...",
+                options: [
+                    "A. PSU",
+                    "B. Chasing Komputer",
+                    "C. Motherboard",
+                    "D. Thermal Paste",
+                    "E. Heatsink Fan Cooler"
+                ],
+                correct: 4 // Heatsink Fan Cooler
+            },
+            {
+                question: "Manakah di bawah ini yang merupakan contoh output device (perangkat keluaran) yang menghasilkan cetakan fisik di atas kertas?",
+                options: [
+                    "A. Monitor",
+                    "B. Printer",
+                    "C. Speaker",
+                    "D. Plotter digital layar",
+                    "E. Microphone"
+                ],
+                correct: 1 // Printer
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedOptionIndex = null;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOptionIndex = null;
+            
+            // Update question label & progress bar
+            document.getElementById('quiz-progress-lbl').innerText = `Soal ${currentQuestionIndex + 1} dari ${quizData.length}`;
+            const percentage = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percentage}%`;
+
+            // Reset submit button state
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "px-5 py-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/10 opacity-50 cursor-not-allowed font-black text-xs uppercase tracking-wider transition-all duration-300";
+
+            // Load Question Text
+            const currentQuestion = quizData[currentQuestionIndex];
+            document.getElementById('question-text').innerText = currentQuestion.question;
+
+            // Load Options HTML
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((option, idx) => {
+                const optButton = document.createElement('button');
+                optButton.className = "option-card w-full text-left p-4.5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-indigo-500/30 text-xs text-slate-300 font-semibold transition-all duration-150 flex items-center justify-between";
+                optButton.innerHTML = `
+                    <span>${option}</span>
+                    <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center shrink-0 ml-3 radio-icon transition-all duration-150"></span>
+                `;
+                optButton.onclick = () => selectOption(idx, optButton);
+                optionsContainer.appendChild(optButton);
+            });
+        }
+
+        function selectOption(idx, element) {
+            selectedOptionIndex = idx;
+
+            // Reset styling of all option buttons
+            document.querySelectorAll('.option-card').forEach(btn => {
+                btn.className = "option-card w-full text-left p-4.5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-indigo-500/30 text-xs text-slate-300 font-semibold transition-all duration-150 flex items-center justify-between";
+                btn.querySelector('.radio-icon').className = "w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center shrink-0 ml-3 radio-icon transition-all duration-150";
+                btn.querySelector('.radio-icon').innerHTML = "";
+            });
+
+            // Highlight selected button with premium neon look
+            element.className = "option-card w-full text-left p-4.5 rounded-2xl bg-indigo-600/15 border border-indigo-500 text-xs text-indigo-100 font-extrabold transition-all duration-150 flex items-center justify-between shadow-[0_0_15px_rgba(99,102,241,0.15)]";
+            element.querySelector('.radio-icon').className = "w-5 h-5 rounded-full bg-indigo-600 border border-indigo-400 flex items-center justify-center shrink-0 ml-3 radio-icon transition-all duration-150 shadow-[0_0_10px_rgba(99,102,241,0.4)]";
+            element.querySelector('.radio-icon').innerHTML = '<i class="fa-solid fa-check text-[9px] text-white"></i>';
+
+            // Activate submit button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-500/30 font-black text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-lg shadow-indigo-600/20";
+        }
+
+        function submitAnswer() {
+            if (selectedOptionIndex === null) return;
+
+            // Check correctness
+            const currentQuestion = quizData[currentQuestionIndex];
+            if (selectedOptionIndex === currentQuestion.correct) {
+                score += 10;
+            }
+
+            // Move or Show Results
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            document.getElementById('score-text').innerText = score;
+            
+            // Set dynamic message based on performance
+            const resultTitle = document.getElementById('result-title');
+            const resultDesc = document.getElementById('result-desc');
+            const correctCount = score / 10;
+
+            if (score >= 80) {
+                resultTitle.innerText = "Luar Biasa! Kompetensi Sangat Baik";
+                resultTitle.className = "text-sm font-black text-emerald-400 uppercase tracking-wider";
+                resultDesc.innerText = `Jawaban benar: ${correctCount} dari 10 soal. Anda telah menguasai seluruh konsep hardware Komponen Komputer kelas X dengan sempurna!`;
+            } else if (score >= 60) {
+                resultTitle.innerText = "Bagus! Pemahaman Cukup Matang";
+                resultTitle.className = "text-sm font-black text-indigo-400 uppercase tracking-wider";
+                resultDesc.innerText = `Jawaban benar: ${correctCount} dari 10 soal. Pemahaman Anda sudah cukup matang, ayo terus pelajari materi lebih dalam!`;
+            } else {
+                resultTitle.innerText = "Jangan Menyerah! Terus Belajar";
+                resultTitle.className = "text-sm font-black text-amber-500 uppercase tracking-wider";
+                resultDesc.innerText = `Jawaban benar: ${correctCount} dari 10 soal. Pelajari kembali bab sub-materi di sebelah kiri dan amati model 3D di sebelah kanan!`;
+            }
+
+            // Animate Score Ring
+            const progressDash = 289 - (289 * score) / 100;
+            const circle = document.getElementById('result-svg-circle');
+            
+            // Change color dynamically on results
+            if (score >= 80) {
+                circle.style.stroke = "#10b981"; // Emerald
+            } else if (score >= 60) {
+                circle.style.stroke = "#6366f1"; // Indigo
+            } else {
+                circle.style.stroke = "#f59e0b"; // Amber
+            }
+            
+            setTimeout(() => {
+                circle.style.strokeDashoffset = progressDash;
+            }, 100);
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
